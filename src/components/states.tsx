@@ -134,12 +134,13 @@ export function SectionHeading({
   accent?: string;
 }) {
   return (
-    <div className="mb-3 flex items-end justify-between gap-3">
-      <h2 className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
-        <span className={cn("inline-block h-4 w-1 rounded-full bg-current", accent ?? "text-primary")} aria-hidden />
+    <div className="mb-4 rule-heading">
+      <h2 className="font-display text-xl font-bold tracking-tight md:text-2xl">
+        <span className={cn("mr-2 hidden text-current sm:inline", accent)} aria-hidden />
         {title}
       </h2>
       {action}
     </div>
   );
 }
+
