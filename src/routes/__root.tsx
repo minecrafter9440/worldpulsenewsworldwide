@@ -9,8 +9,13 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { BottomNavigation } from "@/components/BottomNavigation";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ThemeEffect } from "@/components/ThemeProvider";
+import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
 
 function NotFoundComponent() {
   return (
