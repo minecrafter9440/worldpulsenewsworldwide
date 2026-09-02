@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SavedRouteImport } from './routes/saved'
@@ -53,6 +54,11 @@ const EditorialPolicyRoute = EditorialPolicyRouteImport.update({
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnboardingRoute = OnboardingRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/discover': typeof DiscoverRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/history': typeof HistoryRoute
+  '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/discover': typeof DiscoverRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/history': typeof HistoryRoute
+  '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/discover': typeof DiscoverRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/history': typeof HistoryRoute
+  '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/editorial-policy'
     | '/history'
+    | '/notifications'
     | '/onboarding'
     | '/privacy'
     | '/saved'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/editorial-policy'
     | '/history'
+    | '/notifications'
     | '/onboarding'
     | '/privacy'
     | '/saved'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/editorial-policy'
     | '/history'
+    | '/notifications'
     | '/onboarding'
     | '/privacy'
     | '/saved'
@@ -214,6 +226,7 @@ export interface RootRouteChildren {
   DiscoverRoute: typeof DiscoverRoute
   EditorialPolicyRoute: typeof EditorialPolicyRoute
   HistoryRoute: typeof HistoryRoute
+  NotificationsRoute: typeof NotificationsRoute
   OnboardingRoute: typeof OnboardingRoute
   PrivacyRoute: typeof PrivacyRoute
   SavedRoute: typeof SavedRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onboarding': {
@@ -342,6 +362,7 @@ const rootRouteChildren: RootRouteChildren = {
   DiscoverRoute: DiscoverRoute,
   EditorialPolicyRoute: EditorialPolicyRoute,
   HistoryRoute: HistoryRoute,
+  NotificationsRoute: NotificationsRoute,
   OnboardingRoute: OnboardingRoute,
   PrivacyRoute: PrivacyRoute,
   SavedRoute: SavedRoute,
