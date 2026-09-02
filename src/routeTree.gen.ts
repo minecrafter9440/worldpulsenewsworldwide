@@ -20,6 +20,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ArticleArticleIdRouteImport } from './routes/article.$articleId'
 import { Route as CategoryCategoryRouteImport } from './routes/category.$category'
+import { Route as TopicTopicRouteImport } from './routes/topic.$topic'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const CategoryCategoryRoute = CategoryCategoryRouteImport.update({
   path: '/category/$category',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TopicTopicRoute = TopicTopicRouteImport.update({
+  id: '/topic/$topic',
+  path: '/topic/$topic',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
+  '/topic/$topic': typeof TopicTopicRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
+  '/topic/$topic': typeof TopicTopicRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
+  '/topic/$topic': typeof TopicTopicRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/article/$articleId'
     | '/category/$category'
+    | '/topic/$topic'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/article/$articleId'
     | '/category/$category'
+    | '/topic/$topic'
   id:
     | '__root__'
     | '/'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/article/$articleId'
     | '/category/$category'
+    | '/topic/$topic'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +183,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ArticleArticleIdRoute: typeof ArticleArticleIdRoute
   CategoryCategoryRoute: typeof CategoryCategoryRoute
+  TopicTopicRoute: typeof TopicTopicRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoryCategoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/topic/$topic': {
+      id: '/topic/$topic'
+      path: '/topic/$topic'
+      fullPath: '/topic/$topic'
+      preLoaderRoute: typeof TopicTopicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ArticleArticleIdRoute: ArticleArticleIdRoute,
   CategoryCategoryRoute: CategoryCategoryRoute,
+  TopicTopicRoute: TopicTopicRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
