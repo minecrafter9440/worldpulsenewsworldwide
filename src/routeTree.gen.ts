@@ -17,6 +17,7 @@ import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SportsRouteImport } from './routes/sports'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ArticleArticleIdRouteImport } from './routes/article.$articleId'
 import { Route as CategoryCategoryRouteImport } from './routes/category.$category'
@@ -62,6 +63,11 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SportsRoute = SportsRouteImport.update({
+  id: '/sports',
+  path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
+  '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
+  '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
+  '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/privacy'
     | '/search'
+    | '/sports'
     | '/terms'
     | '/article/$articleId'
     | '/category/$category'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/privacy'
     | '/search'
+    | '/sports'
     | '/terms'
     | '/article/$articleId'
     | '/category/$category'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/privacy'
     | '/search'
+    | '/sports'
     | '/terms'
     | '/article/$articleId'
     | '/category/$category'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   OnboardingRoute: typeof OnboardingRoute
   PrivacyRoute: typeof PrivacyRoute
   SearchRoute: typeof SearchRoute
+  SportsRoute: typeof SportsRoute
   TermsRoute: typeof TermsRoute
   ArticleArticleIdRoute: typeof ArticleArticleIdRoute
   CategoryCategoryRoute: typeof CategoryCategoryRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sports': {
+      id: '/sports'
+      path: '/sports'
+      fullPath: '/sports'
+      preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -284,6 +304,7 @@ const rootRouteChildren: RootRouteChildren = {
   OnboardingRoute: OnboardingRoute,
   PrivacyRoute: PrivacyRoute,
   SearchRoute: SearchRoute,
+  SportsRoute: SportsRoute,
   TermsRoute: TermsRoute,
   ArticleArticleIdRoute: ArticleArticleIdRoute,
   CategoryCategoryRoute: CategoryCategoryRoute,
