@@ -20,6 +20,7 @@ import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SportsRouteImport } from './routes/sports'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ArticleArticleIdRouteImport } from './routes/article.$articleId'
@@ -81,6 +82,11 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SportsRoute = SportsRouteImport.update({
   id: '/sports',
   path: '/sports',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/saved'
     | '/search'
+    | '/settings'
     | '/sports'
     | '/terms'
     | '/article/$articleId'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/saved'
     | '/search'
+    | '/settings'
     | '/sports'
     | '/terms'
     | '/article/$articleId'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/saved'
     | '/search'
+    | '/settings'
     | '/sports'
     | '/terms'
     | '/article/$articleId'
@@ -231,6 +243,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
+  SettingsRoute: typeof SettingsRoute
   SportsRoute: typeof SportsRoute
   TermsRoute: typeof TermsRoute
   ArticleArticleIdRoute: typeof ArticleArticleIdRoute
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sports': {
       id: '/sports'
       path: '/sports'
@@ -367,6 +387,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,
+  SettingsRoute: SettingsRoute,
   SportsRoute: SportsRoute,
   TermsRoute: TermsRoute,
   ArticleArticleIdRoute: ArticleArticleIdRoute,
