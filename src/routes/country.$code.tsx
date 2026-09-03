@@ -55,7 +55,7 @@ function CountryPage() {
 
   return (
     <>
-      <AppHeader title={c?.name} subtitle="Country edition" showBack />
+      <AppHeader title={c?.name ?? "Country"} subtitle="Country edition" showBack />
       <PageShell>
         <header className="mb-6 border-b-2 border-foreground pb-3">
           <p className="kicker text-[10px] text-muted-foreground">Country edition</p>
