@@ -24,6 +24,7 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SportsRouteImport } from './routes/sports'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TrendingRouteImport } from './routes/trending'
 import { Route as ArticleArticleIdRouteImport } from './routes/article.$articleId'
 import { Route as CategoryCategoryRouteImport } from './routes/category.$category'
 import { Route as CountryCodeRouteImport } from './routes/country.$code'
@@ -104,6 +105,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrendingRoute = TrendingRouteImport.update({
+  id: '/trending',
+  path: '/trending',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArticleArticleIdRoute = ArticleArticleIdRouteImport.update({
   id: '/article/$articleId',
   path: '/article/$articleId',
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
   '/country/$code': typeof CountryCodeRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
   '/country/$code': typeof CountryCodeRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
   '/country/$code': typeof CountryCodeRoute
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sports'
     | '/terms'
+    | '/trending'
     | '/article/$articleId'
     | '/category/$category'
     | '/country/$code'
@@ -228,6 +238,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sports'
     | '/terms'
+    | '/trending'
     | '/article/$articleId'
     | '/category/$category'
     | '/country/$code'
@@ -249,6 +260,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sports'
     | '/terms'
+    | '/trending'
     | '/article/$articleId'
     | '/category/$category'
     | '/country/$code'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   SportsRoute: typeof SportsRoute
   TermsRoute: typeof TermsRoute
+  TrendingRoute: typeof TrendingRoute
   ArticleArticleIdRoute: typeof ArticleArticleIdRoute
   CategoryCategoryRoute: typeof CategoryCategoryRoute
   CountryCodeRoute: typeof CountryCodeRoute
@@ -384,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trending': {
+      id: '/trending'
+      path: '/trending'
+      fullPath: '/trending'
+      preLoaderRoute: typeof TrendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/article/$articleId': {
       id: '/article/$articleId'
       path: '/article/$articleId'
@@ -431,6 +451,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   SportsRoute: SportsRoute,
   TermsRoute: TermsRoute,
+  TrendingRoute: TrendingRoute,
   ArticleArticleIdRoute: ArticleArticleIdRoute,
   CategoryCategoryRoute: CategoryCategoryRoute,
   CountryCodeRoute: CountryCodeRoute,
