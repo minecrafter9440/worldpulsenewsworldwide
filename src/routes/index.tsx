@@ -67,14 +67,12 @@ function Home() {
   const { data } = useSuspenseQuery(topStoriesQuery());
   const { prefs, hydrated } = usePreferences();
   const { push } = useNotifications();
-  const navigate = useNavigate();
   const [page, setPage] = useState(1);
 
   useArticleCache(data.articles);
 
-  useEffect(() => {
-    if (hydrated && !prefs.onboarded) void navigate({ to: "/onboarding" });
-  }, [hydrated, prefs.onboarded, navigate]);
+  // Visitors land straight on the homepage — personalisation is opt-in via Settings.
+
 
   const breaking = useMemo(
     () => data.articles.filter((a) => a.isBreaking).concat(data.articles).slice(0, 10),
