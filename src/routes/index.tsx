@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
@@ -65,7 +65,7 @@ function sectionFor(articles: Article[], category: Category, count = 4) {
 
 function Home() {
   const { data } = useSuspenseQuery(topStoriesQuery());
-  const { prefs, hydrated } = usePreferences();
+  const { prefs } = usePreferences();
   const { push } = useNotifications();
   const [page, setPage] = useState(1);
 
