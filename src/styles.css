@@ -5,14 +5,14 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * WorldPulse editorial design system — "The World. In Focus."
+ * GlobalNow editorial design system — "The World. Right Now."
  * Light-first, newspaper-grade: ink-on-paper neutrals, deep navy for authority,
- * a single restrained red reserved for breaking news. All values are semantic
+ * a soft editorial blue accent used sparingly, red reserved only for live/breaking. All values are semantic
  * oklch tokens — never hardcode colors in components.
  */
 
 @theme inline {
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: 0.125rem;
@@ -95,45 +95,45 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.995 0.002 100);
-  --foreground: oklch(0.2 0.012 265);
-  --surface: oklch(0.972 0.003 250);
-  --surface-foreground: oklch(0.2 0.012 265);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.24 0.028 262);
+  --surface: oklch(0.975 0.004 250);
+  --surface-foreground: oklch(0.24 0.028 262);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.012 265);
+  --card-foreground: oklch(0.24 0.028 262);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.012 265);
-  --primary: oklch(0.29 0.06 264);
+  --popover-foreground: oklch(0.24 0.028 262);
+  --primary: oklch(0.52 0.216 264);
   --primary-foreground: oklch(0.99 0.003 250);
-  --brand: oklch(0.24 0.05 264);
+  --brand: oklch(0.24 0.028 262);
   --brand-foreground: oklch(0.98 0.005 250);
-  --secondary: oklch(0.955 0.004 250);
-  --secondary-foreground: oklch(0.28 0.02 264);
-  --muted: oklch(0.958 0.004 250);
-  --muted-foreground: oklch(0.48 0.014 262);
-  --accent: oklch(0.945 0.008 255);
-  --accent-foreground: oklch(0.27 0.04 264);
+  --secondary: oklch(0.975 0.004 250);
+  --secondary-foreground: oklch(0.28 0.03 262);
+  --muted: oklch(0.975 0.004 250);
+  --muted-foreground: oklch(0.51 0.024 250);
+  --accent: oklch(0.955 0.012 258);
+  --accent-foreground: oklch(0.34 0.09 264);
   --destructive: oklch(0.5 0.2 27);
   --destructive-foreground: oklch(0.99 0.003 250);
   --live: oklch(0.5 0.21 27);
   --live-foreground: oklch(0.99 0.003 250);
-  --border: oklch(0.9 0.005 255);
-  --border-strong: oklch(0.78 0.008 255);
-  --input: oklch(0.9 0.005 255);
-  --ring: oklch(0.29 0.06 264);
-  --chart-1: oklch(0.29 0.06 264);
+  --border: oklch(0.923 0.006 250);
+  --border-strong: oklch(0.83 0.01 250);
+  --input: oklch(0.923 0.006 250);
+  --ring: oklch(0.52 0.216 264);
+  --chart-1: oklch(0.52 0.216 264);
   --chart-2: oklch(0.52 0.11 200);
   --chart-3: oklch(0.55 0.1 150);
   --chart-4: oklch(0.62 0.12 70);
   --chart-5: oklch(0.5 0.15 330);
   --sidebar: oklch(0.99 0.002 250);
   --sidebar-foreground: oklch(0.2 0.012 265);
-  --sidebar-primary: oklch(0.29 0.06 264);
+  --sidebar-primary: oklch(0.52 0.216 264);
   --sidebar-primary-foreground: oklch(0.99 0.003 250);
   --sidebar-accent: oklch(0.95 0.005 250);
   --sidebar-accent-foreground: oklch(0.28 0.02 264);
-  --sidebar-border: oklch(0.9 0.005 255);
-  --sidebar-ring: oklch(0.29 0.06 264);
+  --sidebar-border: oklch(0.923 0.006 250);
+  --sidebar-ring: oklch(0.52 0.216 264);
 }
 
 .dark {
@@ -145,8 +145,8 @@
   --card-foreground: oklch(0.95 0.004 250);
   --popover: oklch(0.205 0.014 264);
   --popover-foreground: oklch(0.95 0.004 250);
-  --primary: oklch(0.88 0.01 250);
-  --primary-foreground: oklch(0.18 0.014 264);
+  --primary: oklch(0.72 0.16 262);
+  --primary-foreground: oklch(0.16 0.02 262);
   --brand: oklch(0.22 0.016 264);
   --brand-foreground: oklch(0.96 0.005 250);
   --secondary: oklch(0.26 0.016 264);
@@ -162,7 +162,7 @@
   --border: oklch(0.98 0.004 250 / 13%);
   --border-strong: oklch(0.98 0.004 250 / 28%);
   --input: oklch(0.98 0.004 250 / 16%);
-  --ring: oklch(0.8 0.02 250);
+  --ring: oklch(0.72 0.16 262);
   --chart-1: oklch(0.8 0.03 250);
   --chart-2: oklch(0.7 0.12 200);
   --chart-3: oklch(0.72 0.13 150);
@@ -170,7 +170,7 @@
   --chart-5: oklch(0.7 0.15 330);
   --sidebar: oklch(0.2 0.014 264);
   --sidebar-foreground: oklch(0.95 0.004 250);
-  --sidebar-primary: oklch(0.88 0.01 250);
+  --sidebar-primary: oklch(0.72 0.16 262);
   --sidebar-primary-foreground: oklch(0.18 0.014 264);
   --sidebar-accent: oklch(0.27 0.018 262);
   --sidebar-accent-foreground: oklch(0.94 0.006 250);

@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
@@ -49,11 +49,11 @@ export const Route = createFileRoute("/")({
       </PageShell>
     </>
   ),
-  errorComponent: ({ error }) => (
+  errorComponent: () => (
     <>
       <AppHeader />
       <PageShell>
-        <ErrorState body={error.message ? "We couldn't reach the news providers." : undefined} onRetry={() => window.location.reload()} />
+        <ErrorState body="We couldn't reach the news providers." onRetry={() => window.location.reload()} />
       </PageShell>
     </>
   ),
@@ -65,16 +65,14 @@ function sectionFor(articles: Article[], category: Category, count = 4) {
 
 function Home() {
   const { data } = useSuspenseQuery(topStoriesQuery());
-  const { prefs, hydrated } = usePreferences();
+  const { prefs } = usePreferences();
   const { push } = useNotifications();
-  const navigate = useNavigate();
   const [page, setPage] = useState(1);
 
   useArticleCache(data.articles);
 
-  useEffect(() => {
-    if (hydrated && !prefs.onboarded) void navigate({ to: "/onboarding" });
-  }, [hydrated, prefs.onboarded, navigate]);
+  // Visitors land straight on the homepage — personalisation is opt-in via Settings.
+
 
   const breaking = useMemo(
     () => data.articles.filter((a) => a.isBreaking).concat(data.articles).slice(0, 10),

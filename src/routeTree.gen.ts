@@ -18,13 +18,16 @@ import { Route as HistoryRouteImport } from './routes/history'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SportsRouteImport } from './routes/sports'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TrendingRouteImport } from './routes/trending'
 import { Route as ArticleArticleIdRouteImport } from './routes/article.$articleId'
 import { Route as CategoryCategoryRouteImport } from './routes/category.$category'
+import { Route as CountryCodeRouteImport } from './routes/country.$code'
 import { Route as TopicTopicRouteImport } from './routes/topic.$topic'
 
 const IndexRoute = IndexRouteImport.update({
@@ -72,6 +75,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
@@ -97,6 +105,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrendingRoute = TrendingRouteImport.update({
+  id: '/trending',
+  path: '/trending',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArticleArticleIdRoute = ArticleArticleIdRouteImport.update({
   id: '/article/$articleId',
   path: '/article/$articleId',
@@ -105,6 +118,11 @@ const ArticleArticleIdRoute = ArticleArticleIdRouteImport.update({
 const CategoryCategoryRoute = CategoryCategoryRouteImport.update({
   id: '/category/$category',
   path: '/category/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountryCodeRoute = CountryCodeRouteImport.update({
+  id: '/country/$code',
+  path: '/country/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TopicTopicRoute = TopicTopicRouteImport.update({
@@ -123,13 +141,16 @@ export interface FileRoutesByFullPath {
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/settings': typeof SettingsRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
+  '/country/$code': typeof CountryCodeRoute
   '/topic/$topic': typeof TopicTopicRoute
 }
 export interface FileRoutesByTo {
@@ -142,13 +163,16 @@ export interface FileRoutesByTo {
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/settings': typeof SettingsRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
+  '/country/$code': typeof CountryCodeRoute
   '/topic/$topic': typeof TopicTopicRoute
 }
 export interface FileRoutesById {
@@ -162,13 +186,16 @@ export interface FileRoutesById {
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/settings': typeof SettingsRoute
   '/sports': typeof SportsRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/article/$articleId': typeof ArticleArticleIdRoute
   '/category/$category': typeof CategoryCategoryRoute
+  '/country/$code': typeof CountryCodeRoute
   '/topic/$topic': typeof TopicTopicRoute
 }
 export interface FileRouteTypes {
@@ -183,13 +210,16 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/onboarding'
     | '/privacy'
+    | '/profile'
     | '/saved'
     | '/search'
     | '/settings'
     | '/sports'
     | '/terms'
+    | '/trending'
     | '/article/$articleId'
     | '/category/$category'
+    | '/country/$code'
     | '/topic/$topic'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -202,13 +232,16 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/onboarding'
     | '/privacy'
+    | '/profile'
     | '/saved'
     | '/search'
     | '/settings'
     | '/sports'
     | '/terms'
+    | '/trending'
     | '/article/$articleId'
     | '/category/$category'
+    | '/country/$code'
     | '/topic/$topic'
   id:
     | '__root__'
@@ -221,13 +254,16 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/onboarding'
     | '/privacy'
+    | '/profile'
     | '/saved'
     | '/search'
     | '/settings'
     | '/sports'
     | '/terms'
+    | '/trending'
     | '/article/$articleId'
     | '/category/$category'
+    | '/country/$code'
     | '/topic/$topic'
   fileRoutesById: FileRoutesById
 }
@@ -241,13 +277,16 @@ export interface RootRouteChildren {
   NotificationsRoute: typeof NotificationsRoute
   OnboardingRoute: typeof OnboardingRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProfileRoute: typeof ProfileRoute
   SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
   SettingsRoute: typeof SettingsRoute
   SportsRoute: typeof SportsRoute
   TermsRoute: typeof TermsRoute
+  TrendingRoute: typeof TrendingRoute
   ArticleArticleIdRoute: typeof ArticleArticleIdRoute
   CategoryCategoryRoute: typeof CategoryCategoryRoute
+  CountryCodeRoute: typeof CountryCodeRoute
   TopicTopicRoute: typeof TopicTopicRoute
 }
 
@@ -316,6 +355,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/saved': {
       id: '/saved'
       path: '/saved'
@@ -351,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trending': {
+      id: '/trending'
+      path: '/trending'
+      fullPath: '/trending'
+      preLoaderRoute: typeof TrendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/article/$articleId': {
       id: '/article/$articleId'
       path: '/article/$articleId'
@@ -363,6 +416,13 @@ declare module '@tanstack/react-router' {
       path: '/category/$category'
       fullPath: '/category/$category'
       preLoaderRoute: typeof CategoryCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/country/$code': {
+      id: '/country/$code'
+      path: '/country/$code'
+      fullPath: '/country/$code'
+      preLoaderRoute: typeof CountryCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/topic/$topic': {
@@ -385,13 +445,16 @@ const rootRouteChildren: RootRouteChildren = {
   NotificationsRoute: NotificationsRoute,
   OnboardingRoute: OnboardingRoute,
   PrivacyRoute: PrivacyRoute,
+  ProfileRoute: ProfileRoute,
   SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,
   SettingsRoute: SettingsRoute,
   SportsRoute: SportsRoute,
   TermsRoute: TermsRoute,
+  TrendingRoute: TrendingRoute,
   ArticleArticleIdRoute: ArticleArticleIdRoute,
   CategoryCategoryRoute: CategoryCategoryRoute,
+  CountryCodeRoute: CountryCodeRoute,
   TopicTopicRoute: TopicTopicRoute,
 }
 export const routeTree = rootRouteImport

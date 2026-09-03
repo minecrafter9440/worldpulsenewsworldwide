@@ -142,7 +142,7 @@ function ArticlePage() {
           </div>
 
           <div className="mt-4 flex items-center gap-2">
-            <BookmarkButton article={article} withLabel />
+            <BookmarkButton article={article} variant="solid" />
             <ShareButton article={article} />
             <a
               href={article.url}
@@ -157,12 +157,13 @@ function ArticlePage() {
           <div className="mt-5 overflow-hidden rounded-2xl">
             <ArticleImage
               articleId={article.id}
-              src={article.imageUrl}
-              alt={article.title}
+              imageUrl={article.imageUrl}
+              title={article.title}
               category={article.category}
               className="aspect-[16/9] w-full"
               priority
             />
+
           </div>
 
           <div className="mt-6 space-y-4 leading-relaxed text-foreground/90">
