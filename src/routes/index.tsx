@@ -49,7 +49,7 @@ export const Route = createFileRoute("/")({
       </PageShell>
     </>
   ),
-  errorComponent: ({ error }) => (
+  errorComponent: () => (
     <>
       <AppHeader />
       <PageShell>
