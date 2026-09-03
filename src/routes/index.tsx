@@ -53,7 +53,7 @@ export const Route = createFileRoute("/")({
     <>
       <AppHeader />
       <PageShell>
-        <ErrorState body={error.message ? "We couldn't reach the news providers." : undefined} onRetry={() => window.location.reload()} />
+        <ErrorState body="We couldn't reach the news providers." onRetry={() => window.location.reload()} />
       </PageShell>
     </>
   ),
