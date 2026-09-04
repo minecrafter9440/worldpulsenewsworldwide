@@ -152,13 +152,7 @@ export function SiteHeader({
           <LogoWordmark />
         </Link>
 
-        <nav aria-label="Sections" className="hidden min-w-0 flex-1 items-center gap-0.5 lg:flex">
-          {NAV_SECTIONS.map((item) => (
-            <NavItem key={item.label} item={item} />
-          ))}
-        </nav>
-
-        <div className="flex flex-1 items-center justify-end gap-0.5 lg:flex-none">
+        <div className="flex flex-1 items-center justify-end gap-0.5">
           <IconLink to="/search" label="Search news">
             <Search className="h-[18px] w-[18px]" />
           </IconLink>
@@ -174,6 +168,18 @@ export function SiteHeader({
           </IconLink>
         </div>
       </div>
+
+      <nav
+        aria-label="Sections"
+        className="hidden border-t border-border lg:block"
+      >
+        <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1.5 lg:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {NAV_SECTIONS.map((item) => (
+            <NavItem key={item.label} item={item} />
+          ))}
+        </div>
+      </nav>
+
 
       {title ? (
         <div className="mx-auto flex max-w-7xl items-center gap-3 border-t border-border px-4 py-2 lg:px-6">
