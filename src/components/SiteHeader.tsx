@@ -19,6 +19,7 @@ export const NAV_SECTIONS = [
   { label: "Sports", category: "sports" },
   { label: "Entertainment", category: "entertainment" },
   { label: "Lifestyle", category: "lifestyle" },
+  { label: "Climate", category: "environment" },
   { label: "Travel", topic: "Travel" },
 ] as const;
 
