@@ -10,10 +10,10 @@ import { useBookmarks, useHistory, useNotifications, usePreferences } from "@/li
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "Your profile — WorldPulse" },
-      { name: "description", content: "Your WorldPulse reading list, history, interests and alert preferences." },
-      { property: "og:title", content: "Your profile — WorldPulse" },
-      { property: "og:description", content: "Manage your WorldPulse edition." },
+      { title: "Your profile — GlobalNow" },
+      { name: "description", content: "Your GlobalNow reading list, history, interests and alert preferences." },
+      { property: "og:title", content: "Your profile — GlobalNow" },
+      { property: "og:description", content: "Manage your GlobalNow edition." },
       { property: "og:type", content: "website" },
       { name: "robots", content: "noindex" },
     ],
@@ -58,7 +58,7 @@ function ProfilePage() {
           <p className="kicker text-[10px] text-muted-foreground">This device</p>
           <h1 className="mt-1 font-display text-3xl font-bold md:text-4xl">Your edition</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            WorldPulse keeps your reading list, history and preferences locally — no account needed.
+            GlobalNow keeps your reading list, history and preferences locally — no account needed.
           </p>
         </header>
 

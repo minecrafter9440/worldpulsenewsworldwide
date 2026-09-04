@@ -22,13 +22,13 @@ import { personalize, usePreferences, useNotifications } from "@/lib/store";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "WorldPulse — Global news, intelligently organized" },
+      { title: "GlobalNow — Global news, intelligently organized" },
       {
         name: "description",
         content:
           "Real breaking news, world headlines, sports and technology from trusted publishers — personalized and beautifully organized.",
       },
-      { property: "og:title", content: "WorldPulse — Global news, intelligently organized" },
+      { property: "og:title", content: "GlobalNow — Global news, intelligently organized" },
       {
         property: "og:description",
         content: "Breaking world news, sports, cricket and technology from trusted publishers in one fast app.",

@@ -9,7 +9,7 @@ import { topicQuery } from "@/lib/news/queries";
 export const Route = createFileRoute("/topic/$topic")({
   head: ({ params }) => {
     const url = `https://worldpulsenewsworldwide.lovable.app/topic/${params.topic}`;
-    const title = `${params.topic} news — WorldPulse`;
+    const title = `${params.topic} news — GlobalNow`;
     const description = `The latest ${params.topic} coverage gathered from trusted international newsrooms, updated continuously.`;
     return {
       meta: [

@@ -47,7 +47,7 @@ export function CarouselSkeleton() {
 
 export function ErrorState({
   title = "Something went wrong",
-  body = "We couldn't load this section. Other parts of WorldPulse keep working.",
+  body = "We couldn't load this section. Other parts of GlobalNow keep working.",
   onRetry,
 }: {
   title?: string;

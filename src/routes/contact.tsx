@@ -8,12 +8,12 @@ import { AppHeader, PageShell } from "@/components/AppHeader";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact WorldPulse — feedback, corrections, publishers" },
+      { title: "Contact GlobalNow — feedback, corrections, publishers" },
       {
         name: "description",
-        content: "Reach the WorldPulse team about corrections, publisher feeds, partnerships or product feedback.",
+        content: "Reach the GlobalNow team about corrections, publisher feeds, partnerships or product feedback.",
       },
-      { property: "og:title", content: "Contact WorldPulse" },
+      { property: "og:title", content: "Contact GlobalNow" },
       { property: "og:description", content: "Corrections, publisher requests and product feedback." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://worldpulsenewsworldwide.lovable.app/contact" },

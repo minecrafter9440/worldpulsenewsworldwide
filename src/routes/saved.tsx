@@ -9,10 +9,10 @@ import { useBookmarks } from "@/lib/store";
 export const Route = createFileRoute("/saved")({
   head: () => ({
     meta: [
-      { title: "Saved stories — WorldPulse" },
-      { name: "description", content: "Your reading list: stories you saved on WorldPulse, available offline." },
-      { property: "og:title", content: "Saved stories — WorldPulse" },
-      { property: "og:description", content: "Your personal WorldPulse reading list." },
+      { title: "Saved stories — GlobalNow" },
+      { name: "description", content: "Your reading list: stories you saved on GlobalNow, available offline." },
+      { property: "og:title", content: "Saved stories — GlobalNow" },
+      { property: "og:description", content: "Your personal GlobalNow reading list." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://worldpulsenewsworldwide.lovable.app/saved" },
       { name: "robots", content: "noindex" },

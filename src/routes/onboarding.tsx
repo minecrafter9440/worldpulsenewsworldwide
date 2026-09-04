@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/onboarding")({
   head: () => ({
     meta: [
-      { title: "Set up WorldPulse — pick your interests" },
-      { name: "description", content: "Choose interests, countries and sports so WorldPulse can organize world news around you." },
-      { property: "og:title", content: "Set up WorldPulse" },
+      { title: "Set up GlobalNow — pick your interests" },
+      { name: "description", content: "Choose interests, countries and sports so GlobalNow can organize world news around you." },
+      { property: "og:title", content: "Set up GlobalNow" },
       { property: "og:description", content: "Choose interests, countries and sports to personalize your global news feed." },
     ],
   }),
@@ -176,7 +176,7 @@ function Onboarding() {
       ),
     },
     {
-      title: "Your WorldPulse is ready.",
+      title: "Your GlobalNow is ready.",
       body: "Stay informed. Stay connected.",
       content: (
         <div className="flex flex-col items-center gap-3 py-10">
@@ -198,7 +198,7 @@ function Onboarding() {
     <main className="mx-auto flex min-h-screen max-w-lg flex-col px-5 pb-10 pt-8 safe-top">
       <div className="mb-6 flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
-          <Globe2 className="h-4 w-4" aria-hidden /> WorldPulse
+          <Globe2 className="h-4 w-4" aria-hidden /> GlobalNow
         </span>
         <button type="button" onClick={finish} className="text-sm font-semibold text-muted-foreground">
           Skip

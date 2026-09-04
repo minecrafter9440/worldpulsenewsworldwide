@@ -186,7 +186,7 @@ function normalizeItem(block: string, feed: FeedSource): Article | null {
   const author = stripHtml(tagText(block, ["dc:creator", "author", "name"])).slice(0, 80);
 
   if (process.env["NODE_ENV"] !== "production" && diagnostic.reason !== "extracted") {
-    console.info(`[worldpulse:image] ${diagnostic.reason} image for "${title.slice(0, 60)}" (${feed.id})`);
+    console.info(`[globalnow:image] ${diagnostic.reason} image for "${title.slice(0, 60)}" (${feed.id})`);
   }
 
   let sourceUrl = feed.url;
@@ -260,7 +260,7 @@ async function fetchFeed(feed: FeedSource): Promise<{ articles: Article[]; statu
     const res = await fetch(feed.url, {
       signal: controller.signal,
       headers: {
-        "User-Agent": "WorldPulse/1.0 (+news aggregator; RSS reader)",
+        "User-Agent": "GlobalNow/1.0 (+news aggregator; RSS reader)",
         Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5",
       },
     });

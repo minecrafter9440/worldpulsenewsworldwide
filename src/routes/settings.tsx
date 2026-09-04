@@ -10,10 +10,10 @@ import type { Category } from "@/lib/news/types";
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
-      { title: "Settings — WorldPulse" },
+      { title: "Settings — GlobalNow" },
       { name: "description", content: "Choose your interests, markets, theme, alerts and reading preferences." },
-      { property: "og:title", content: "Settings — WorldPulse" },
-      { property: "og:description", content: "Personalise your WorldPulse edition." },
+      { property: "og:title", content: "Settings — GlobalNow" },
+      { property: "og:description", content: "Personalise your GlobalNow edition." },
       { property: "og:type", content: "website" },
       { name: "robots", content: "noindex" },
     ],

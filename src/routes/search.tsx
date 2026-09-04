@@ -12,12 +12,12 @@ import { searchQuery } from "@/lib/news/queries";
 export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
-      { title: "Search the world's news — WorldPulse" },
+      { title: "Search the world's news — GlobalNow" },
       {
         name: "description",
         content: "Search headlines from trusted global newsrooms by keyword, country, topic or publisher.",
       },
-      { property: "og:title", content: "Search the world's news — WorldPulse" },
+      { property: "og:title", content: "Search the world's news — GlobalNow" },
       { property: "og:description", content: "Find stories across world, business, technology and sport." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://worldpulsenewsworldwide.lovable.app/search" },

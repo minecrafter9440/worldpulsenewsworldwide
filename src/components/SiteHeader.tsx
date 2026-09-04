@@ -147,7 +147,7 @@ export function SiteHeader({
           </button>
         ) : null}
 
-        <Link to="/" className="mr-2 shrink-0" aria-label="WorldPulse home">
+        <Link to="/" className="mr-2 shrink-0" aria-label="GlobalNow home">
           <LogoWordmark />
         </Link>
 

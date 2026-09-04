@@ -11,13 +11,13 @@ import { feedQuery } from "@/lib/news/queries";
 export const Route = createFileRoute("/sports")({
   head: () => ({
     meta: [
-      { title: "Sport — football, cricket, F1 and more | WorldPulse" },
+      { title: "Sport — football, cricket, F1 and more | GlobalNow" },
       {
         name: "description",
         content:
           "Live sports headlines from global newsrooms: football, cricket, tennis, Formula 1, basketball and more, updated continuously.",
       },
-      { property: "og:title", content: "Sport — WorldPulse" },
+      { property: "og:title", content: "Sport — GlobalNow" },
       { property: "og:description", content: "Football, cricket, F1, tennis and more from trusted sports desks." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://worldpulsenewsworldwide.lovable.app/sports" },

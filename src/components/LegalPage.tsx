@@ -41,9 +41,9 @@ export function legalHead(path: string, title: string, description: string) {
   const url = `https://worldpulsenewsworldwide.lovable.app${path}`;
   return {
     meta: [
-      { title: `${title} — WorldPulse` },
+      { title: `${title} — GlobalNow` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} — WorldPulse` },
+      { property: "og:title", content: `${title} — GlobalNow` },
       { property: "og:description", content: description },
       { property: "og:type", content: "article" },
       { property: "og:url", content: url },
