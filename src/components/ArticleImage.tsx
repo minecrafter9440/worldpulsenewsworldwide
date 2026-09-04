@@ -45,7 +45,7 @@ function isUsableUrl(url: string): boolean {
 
 function devDiagnostic(reason: string, title: string, url: string) {
   if (import.meta.env.DEV) {
-    console.info(`[worldpulse:image] ${reason} — "${title.slice(0, 60)}" ${url ? `(${url})` : ""}`);
+    console.info(`[globalnow:image] ${reason} — "${title.slice(0, 60)}" ${url ? `(${url})` : ""}`);
   }
 }
 

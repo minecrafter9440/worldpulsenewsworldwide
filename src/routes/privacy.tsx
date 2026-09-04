@@ -4,12 +4,12 @@ import { LegalPage, legalHead } from "@/components/LegalPage";
 
 export const Route = createFileRoute("/privacy")({
   head: () =>
-    legalHead("/privacy", "Privacy policy", "How WorldPulse handles your data: local-only preferences, no ad tracking."),
+    legalHead("/privacy", "Privacy policy", "How GlobalNow handles your data: local-only preferences, no ad tracking."),
   component: () => (
     <LegalPage
       title="Privacy policy"
       updated="January 2026"
-      intro="WorldPulse is built to be read, not to profile you. Your reading preferences, saved stories and history stay on your own device."
+      intro="GlobalNow is built to be read, not to profile you. Your reading preferences, saved stories and history stay on your own device."
       sections={[
         {
           heading: "What we store",
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/privacy")({
           heading: "What we do not do",
           body: [
             "We do not sell data, run behavioural advertising networks, or build cross-site advertising profiles.",
-            "We do not require an account to read WorldPulse.",
+            "We do not require an account to read GlobalNow.",
           ],
         },
         {

@@ -9,10 +9,10 @@ import { useHistory } from "@/lib/store";
 export const Route = createFileRoute("/history")({
   head: () => ({
     meta: [
-      { title: "Reading history — WorldPulse" },
-      { name: "description", content: "Stories you have read recently on WorldPulse, stored only on your device." },
-      { property: "og:title", content: "Reading history — WorldPulse" },
-      { property: "og:description", content: "Your recent WorldPulse reading, kept locally." },
+      { title: "Reading history — GlobalNow" },
+      { name: "description", content: "Stories you have read recently on GlobalNow, stored only on your device." },
+      { property: "og:title", content: "Reading history — GlobalNow" },
+      { property: "og:description", content: "Your recent GlobalNow reading, kept locally." },
       { property: "og:type", content: "website" },
       { name: "robots", content: "noindex" },
     ],

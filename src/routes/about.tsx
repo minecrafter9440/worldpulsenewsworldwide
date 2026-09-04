@@ -7,13 +7,13 @@ import { FEEDS } from "@/lib/news/feeds";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About WorldPulse — global news, in focus" },
+      { title: "About GlobalNow — global news, in focus" },
       {
         name: "description",
         content:
-          "WorldPulse aggregates headlines from established international newsrooms, clusters duplicate coverage and links every story to its publisher.",
+          "GlobalNow aggregates headlines from established international newsrooms, clusters duplicate coverage and links every story to its publisher.",
       },
-      { property: "og:title", content: "About WorldPulse" },
+      { property: "og:title", content: "About GlobalNow" },
       { property: "og:description", content: "Who we are, which newsrooms we index, and how the platform works." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://worldpulsenewsworldwide.lovable.app/about" },
@@ -25,9 +25,9 @@ export const Route = createFileRoute("/about")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "NewsMediaOrganization",
-          name: "WorldPulse",
+          name: "GlobalNow",
           url: "https://worldpulsenewsworldwide.lovable.app",
-          slogan: "The World. In Focus.",
+          slogan: "The World. Right Now.",
           description: "A global news aggregator indexing established international newsrooms.",
         }),
       },
@@ -45,9 +45,9 @@ function AboutPage() {
       <AppHeader title="About" showBack />
       <PageShell width="reading">
         <p className="kicker text-[10px] text-muted-foreground">About us</p>
-        <h1 className="mt-2 font-display text-3xl font-bold leading-tight md:text-5xl">The World. In Focus.</h1>
+        <h1 className="mt-2 font-display text-3xl font-bold leading-tight md:text-5xl">The World. Right Now.</h1>
         <p className="mt-5 reading-body text-muted-foreground">
-          WorldPulse is a reader-first global news platform. We continuously index the public feeds of established
+          GlobalNow is a reader-first global news platform. We continuously index the public feeds of established
           international newsrooms, group duplicate coverage into single stories, and put the publisher's name on every
           headline. There is no algorithmic outrage engine and no advertising profile behind it.
         </p>

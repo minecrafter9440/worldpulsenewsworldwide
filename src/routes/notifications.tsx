@@ -12,10 +12,10 @@ import { usePreferences, useNotifications } from "@/lib/store";
 export const Route = createFileRoute("/notifications")({
   head: () => ({
     meta: [
-      { title: "Notifications — WorldPulse" },
-      { name: "description", content: "Breaking-news alerts and personalised story notifications from WorldPulse." },
-      { property: "og:title", content: "Notifications — WorldPulse" },
-      { property: "og:description", content: "Your WorldPulse alerts." },
+      { title: "Notifications — GlobalNow" },
+      { name: "description", content: "Breaking-news alerts and personalised story notifications from GlobalNow." },
+      { property: "og:title", content: "Notifications — GlobalNow" },
+      { property: "og:description", content: "Your GlobalNow alerts." },
       { property: "og:type", content: "website" },
       { name: "robots", content: "noindex" },
     ],

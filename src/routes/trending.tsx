@@ -10,7 +10,7 @@ import { topStoriesQuery } from "@/lib/news/queries";
 export const Route = createFileRoute("/trending")({
   head: () => {
     const url = "https://worldpulsenewsworldwide.lovable.app/trending";
-    const title = "Trending now — the stories the world is reading | WorldPulse";
+    const title = "Trending now — the stories the world is reading | GlobalNow";
     const description =
       "The fastest-moving stories right now, ranked by how many independent publishers are covering them and how recently they broke.";
     return {

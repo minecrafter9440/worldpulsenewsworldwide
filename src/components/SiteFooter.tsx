@@ -92,7 +92,7 @@ export function SiteFooter() {
           <div>
             <LogoWordmark withTagline />
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              WorldPulse aggregates headlines from established international newsrooms and links every story back to
+              GlobalNow aggregates headlines from established international newsrooms and links every story back to
               its original publisher.
             </p>
           </div>
@@ -142,7 +142,7 @@ export function SiteFooter() {
           <Column title="Company">
             <li>
               <Link to="/about" className="text-muted-foreground transition-colors hover:text-foreground">
-                About WorldPulse
+                About GlobalNow
               </Link>
             </li>
             <li>
@@ -169,7 +169,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
-          <p>© {year} WorldPulse. All rights reserved.</p>
+          <p>© {year} GlobalNow. All rights reserved.</p>
           <p>Headlines and images remain the property of their respective publishers.</p>
         </div>
       </div>

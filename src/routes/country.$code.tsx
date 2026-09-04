@@ -26,7 +26,7 @@ export const Route = createFileRoute("/country/$code")({
   head: ({ params }) => {
     const c = country(params.code);
     const name = c?.name ?? "Country";
-    const title = `${name} news — top stories today | WorldPulse`;
+    const title = `${name} news — top stories today | GlobalNow`;
     const description = `Latest ${name} headlines: politics, business, technology and sport, gathered from trusted publishers and updated continuously.`;
     const url = `https://worldpulsenewsworldwide.lovable.app/country/${params.code}`;
     return {

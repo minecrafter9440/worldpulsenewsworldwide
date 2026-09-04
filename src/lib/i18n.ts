@@ -17,7 +17,7 @@ export const SUPPORTED_LOCALES = [
 ] as const;
 
 const en = {
-  "app.name": "WorldPulse",
+  "app.name": "GlobalNow",
   "app.tagline": "Stay informed. Stay connected.",
   "app.purpose": "Everything happening around the world, intelligently organized.",
   "nav.home": "Home",
@@ -43,7 +43,7 @@ const en = {
   "empty.topics": "Follow topics to personalize your feed.",
   "empty.sports": "No live events right now.",
   "error.title": "Something went wrong",
-  "error.body": "We couldn't load this section. Other parts of WorldPulse keep working.",
+  "error.body": "We couldn't load this section. Other parts of GlobalNow keep working.",
 } as const;
 
 export type StringKey = keyof typeof en;

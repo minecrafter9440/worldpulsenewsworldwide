@@ -1,0 +1,22 @@
+{
+  "name": "GlobalNow — The World. Right Now.",
+  "short_name": "GlobalNow",
+  "description": "Breaking world news, politics, business, technology, science and sport from trusted international newsrooms.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["news", "magazines"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Trending", "url": "/trending" },
+    { "name": "Search", "url": "/search" },
+    { "name": "Saved", "url": "/saved" }
+  ]
+}

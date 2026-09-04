@@ -7,18 +7,18 @@ export const Route = createFileRoute("/editorial-policy")({
     legalHead(
       "/editorial-policy",
       "Editorial policy",
-      "How WorldPulse selects sources, ranks stories and handles corrections.",
+      "How GlobalNow selects sources, ranks stories and handles corrections.",
     ),
   component: () => (
     <LegalPage
       title="Editorial policy"
       updated="January 2026"
-      intro="WorldPulse does not write the news. Our editorial work is source selection, clear attribution and honest ranking."
+      intro="GlobalNow does not write the news. Our editorial work is source selection, clear attribution and honest ranking."
       sections={[
         {
           heading: "Source selection",
           body: [
-            "Every feed on WorldPulse comes from an established newsroom with a public masthead, a corrections process and a track record of original reporting — outlets such as BBC News, Reuters wires, The Guardian, Al Jazeera, AP-carrying regional papers and specialist desks.",
+            "Every feed on GlobalNow comes from an established newsroom with a public masthead, a corrections process and a track record of original reporting — outlets such as BBC News, Reuters wires, The Guardian, Al Jazeera, AP-carrying regional papers and specialist desks.",
             "Sources are reviewed periodically. A feed is removed if it becomes unreliable, paywalls its headlines misleadingly, or repeatedly publishes unverified claims.",
           ],
         },
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/editorial-policy")({
         {
           heading: "Corrections",
           body: [
-            "Corrections to an article belong to its publisher; we surface the publisher's updated feed as soon as it is available. If WorldPulse itself mislabels or miscategorises a story, tell us via the contact page and we will fix the mapping.",
+            "Corrections to an article belong to its publisher; we surface the publisher's updated feed as soon as it is available. If GlobalNow itself mislabels or miscategorises a story, tell us via the contact page and we will fix the mapping.",
           ],
         },
       ]}

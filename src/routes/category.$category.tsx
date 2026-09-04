@@ -21,9 +21,9 @@ export const Route = createFileRoute("/category/$category")({
     const label = categoryLabel(params.category);
     return {
       meta: [
-        { title: `${label} news — latest headlines | WorldPulse` },
+        { title: `${label} news — latest headlines | GlobalNow` },
         { name: "description", content: `Latest ${label.toLowerCase()} news and analysis from trusted publishers worldwide, updated continuously.` },
-        { property: "og:title", content: `${label} news — WorldPulse` },
+        { property: "og:title", content: `${label} news — GlobalNow` },
         { property: "og:description", content: `Follow ${label.toLowerCase()} headlines from BBC, The Guardian, Al Jazeera, Reuters partners and more.` },
       ],
     };
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/category/$category")({
     <>
       <AppHeader showBack title="Category" />
       <PageShell>
-        <EmptyState title="Unknown category" body="That category doesn't exist in WorldPulse." />
+        <EmptyState title="Unknown category" body="That category doesn't exist in GlobalNow." />
       </PageShell>
     </>
   ),

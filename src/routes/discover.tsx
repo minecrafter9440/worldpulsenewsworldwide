@@ -12,13 +12,13 @@ import { usePreferences } from "@/lib/store";
 export const Route = createFileRoute("/discover")({
   head: () => ({
     meta: [
-      { title: "Discover — categories, countries and topics | WorldPulse" },
+      { title: "Discover — categories, countries and topics | GlobalNow" },
       {
         name: "description",
         content: "Explore world news by category, country and topic: politics, business, technology, science, sports and more.",
       },
       { property: "og:title", content: "Discover news by category, country and topic" },
-      { property: "og:description", content: "Browse every WorldPulse category, follow countries and jump into trending topics." },
+      { property: "og:description", content: "Browse every GlobalNow category, follow countries and jump into trending topics." },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(topStoriesQuery()),

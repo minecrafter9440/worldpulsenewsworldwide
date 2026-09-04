@@ -20,7 +20,7 @@ export const Route = createFileRoute("/article/$articleId")({
     if (!a) {
       return {
         meta: [
-          { title: "Story unavailable | WorldPulse" },
+          { title: "Story unavailable | GlobalNow" },
           { name: "robots", content: "noindex" },
           { name: "description", content: "This story could not be loaded." },
         ],
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/article/$articleId")({
     const desc = (a.description || a.title).slice(0, 155);
     return {
       meta: [
-        { title: `${a.title.slice(0, 70)} | WorldPulse` },
+        { title: `${a.title.slice(0, 70)} | GlobalNow` },
         { name: "description", content: desc },
         { property: "og:title", content: a.title },
         { property: "og:description", content: desc },
