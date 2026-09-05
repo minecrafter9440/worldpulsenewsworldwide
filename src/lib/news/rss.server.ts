@@ -233,7 +233,9 @@ interface CacheEntry {
 }
 
 const CACHE = new Map<string, CacheEntry>();
+/** Serve from memory without re-fetching for this long (normal, healthy behaviour). */
 const TTL_MS = 5 * 60 * 1000;
+/** How long a cached copy may be served after the live refresh actually failed. */
 const STALE_MS = 6 * 60 * 60 * 1000;
 
 export interface ProviderStatus {
@@ -241,7 +243,40 @@ export interface ProviderStatus {
   status: "ok" | "failed";
   count: number;
   sourceName: string;
+  /** Served from the in-memory cache (fresh cache — still healthy). */
   cached?: boolean;
+  /** Served from cache because the live refresh failed — this is degraded. */
+  fallback?: boolean;
+  httpStatus?: number;
+  error?: string;
+  durationMs?: number;
+}
+
+async function fetchOnce(feed: FeedSource, timeoutMs: number): Promise<Article[]> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(feed.url, {
+      signal: controller.signal,
+      headers: {
+        "User-Agent": "GlobalNow/1.0 (+news aggregator; RSS reader)",
+        Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5",
+      },
+    });
+    if (!res.ok) {
+      const err = new Error(`HTTP ${res.status}`) as Error & { httpStatus?: number };
+      err.httpStatus = res.status;
+      throw err;
+    }
+    const xml = await res.text();
+    const articles = parseItems(xml)
+      .map((block) => normalizeItem(block, feed))
+      .filter((a): a is Article => a !== null);
+    if (!articles.length) throw new Error("no items parsed");
+    return articles;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function fetchFeed(feed: FeedSource): Promise<{ articles: Article[]; status: ProviderStatus }> {
@@ -254,39 +289,47 @@ async function fetchFeed(feed: FeedSource): Promise<{ articles: Article[]; statu
     };
   }
 
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(feed.url, {
-      signal: controller.signal,
-      headers: {
-        "User-Agent": "GlobalNow/1.0 (+news aggregator; RSS reader)",
-        Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5",
-      },
-    });
-    clearTimeout(timer);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const xml = await res.text();
-    const articles = parseItems(xml)
-      .map((block) => normalizeItem(block, feed))
-      .filter((a): a is Article => a !== null);
-    if (!articles.length) throw new Error("no items parsed");
-    CACHE.set(feed.url, { articles, fetchedAt: now, ok: true });
-    return {
-      articles,
-      status: { id: feed.id, status: "ok", count: articles.length, sourceName: feed.sourceName },
-    };
-  } catch (err) {
-    console.warn(`[worldpulse:feed] ${feed.id} failed: ${(err as Error).message}`);
-    if (cached && now - cached.fetchedAt < STALE_MS) {
+  const started = Date.now();
+  let lastError: (Error & { httpStatus?: number }) | undefined;
+  // One retry: transient RSS timeouts and 5xx are common and recover immediately.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const articles = await fetchOnce(feed, attempt === 0 ? 8000 : 12000);
+      CACHE.set(feed.url, { articles, fetchedAt: Date.now(), ok: true });
       return {
-        articles: cached.articles,
-        status: { id: feed.id, status: "ok", count: cached.articles.length, sourceName: feed.sourceName, cached: true },
+        articles,
+        status: {
+          id: feed.id,
+          status: "ok",
+          count: articles.length,
+          sourceName: feed.sourceName,
+          durationMs: Date.now() - started,
+        },
       };
+    } catch (err) {
+      lastError = err as Error & { httpStatus?: number };
     }
-    return { articles: [], status: { id: feed.id, status: "failed", count: 0, sourceName: feed.sourceName } };
   }
+
+  console.warn(`[globalnow:feed] ${feed.id} failed: ${lastError?.message}`);
+  const base: ProviderStatus = {
+    id: feed.id,
+    status: "failed",
+    count: 0,
+    sourceName: feed.sourceName,
+    durationMs: Date.now() - started,
+    ...(lastError?.httpStatus ? { httpStatus: lastError.httpStatus } : {}),
+    ...(lastError?.message ? { error: lastError.message } : {}),
+  };
+  if (cached && now - cached.fetchedAt < STALE_MS) {
+    return {
+      articles: cached.articles,
+      status: { ...base, status: "ok", count: cached.articles.length, cached: true, fallback: true },
+    };
+  }
+  return { articles: [], status: base };
 }
+
 
 export async function fetchFeeds(feeds: FeedSource[]): Promise<{ articles: Article[]; statuses: ProviderStatus[] }> {
   const results = await Promise.all(feeds.map((f) => fetchFeed(f)));
@@ -402,15 +445,42 @@ export function feedsFor(opts: { category?: Category; country?: string; subcateg
 }
 
 export async function buildResult(feeds: FeedSource[], limit = 60): Promise<FeedResult> {
-  const { articles, statuses } = await fetchFeeds(feeds);
+  let { articles, statuses } = await fetchFeeds(feeds);
+
+  // Fallback provider: if every configured source is down, try Google News (keyless)
+  // before falling back to whatever is left in cache.
+  const healthy = statuses.filter((s) => s.status === "ok");
+  if (!healthy.length) {
+    const fallback = await fetchFeeds([googleNewsFeed({})]);
+    articles = [...articles, ...fallback.articles];
+    statuses = [...statuses, ...fallback.statuses];
+  }
+
   const ranked = clusterAndRank(articles.map(splitGoogleNewsSource));
-  const anyLive = statuses.some((s) => s.status === "ok" && !s.cached);
+
+  // Degraded only when nothing was actually refreshed successfully: every source
+  // either failed outright or served a cached copy AFTER a failed refresh.
+  // A warm, in-TTL cache hit (`cached` without `fallback`) is the normal healthy path.
+  const liveOrWarm = statuses.filter((s) => s.status === "ok" && !s.fallback);
+  const degraded = liveOrWarm.length === 0;
+
   return {
     articles: ranked.slice(0, limit),
-    providers: statuses.map(({ id, status, count, sourceName }) => ({ id, status, count, sourceName })),
+    providers: statuses.map(({ id, status, count, sourceName, cached, fallback, httpStatus, error, durationMs }) => ({
+      id,
+      status,
+      count,
+      sourceName,
+      ...(cached ? { cached } : {}),
+      ...(fallback ? { fallback } : {}),
+      ...(httpStatus ? { httpStatus } : {}),
+      ...(error ? { error } : {}),
+      ...(durationMs ? { durationMs } : {}),
+    })),
     fetchedAt: new Date().toISOString(),
-    stale: !anyLive && ranked.length > 0,
+    stale: degraded && ranked.length > 0,
   };
 }
+
 
 export { FEEDS };
