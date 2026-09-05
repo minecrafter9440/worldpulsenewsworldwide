@@ -445,15 +445,42 @@ export function feedsFor(opts: { category?: Category; country?: string; subcateg
 }
 
 export async function buildResult(feeds: FeedSource[], limit = 60): Promise<FeedResult> {
-  const { articles, statuses } = await fetchFeeds(feeds);
+  let { articles, statuses } = await fetchFeeds(feeds);
+
+  // Fallback provider: if every configured source is down, try Google News (keyless)
+  // before falling back to whatever is left in cache.
+  const healthy = statuses.filter((s) => s.status === "ok");
+  if (!healthy.length) {
+    const fallback = await fetchFeeds([googleNewsFeed({})]);
+    articles = [...articles, ...fallback.articles];
+    statuses = [...statuses, ...fallback.statuses];
+  }
+
   const ranked = clusterAndRank(articles.map(splitGoogleNewsSource));
-  const anyLive = statuses.some((s) => s.status === "ok" && !s.cached);
+
+  // Degraded only when nothing was actually refreshed successfully: every source
+  // either failed outright or served a cached copy AFTER a failed refresh.
+  // A warm, in-TTL cache hit (`cached` without `fallback`) is the normal healthy path.
+  const liveOrWarm = statuses.filter((s) => s.status === "ok" && !s.fallback);
+  const degraded = liveOrWarm.length === 0;
+
   return {
     articles: ranked.slice(0, limit),
-    providers: statuses.map(({ id, status, count, sourceName }) => ({ id, status, count, sourceName })),
+    providers: statuses.map(({ id, status, count, sourceName, cached, fallback, httpStatus, error, durationMs }) => ({
+      id,
+      status,
+      count,
+      sourceName,
+      ...(cached ? { cached } : {}),
+      ...(fallback ? { fallback } : {}),
+      ...(httpStatus ? { httpStatus } : {}),
+      ...(error ? { error } : {}),
+      ...(durationMs ? { durationMs } : {}),
+    })),
     fetchedAt: new Date().toISOString(),
-    stale: !anyLive && ranked.length > 0,
+    stale: degraded && ranked.length > 0,
   };
 }
+
 
 export { FEEDS };

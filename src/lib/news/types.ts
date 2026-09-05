@@ -39,9 +39,24 @@ export interface Article {
   clusterSources: { sourceName: string; url: string }[];
 }
 
+export interface ProviderReport {
+  id: string;
+  status: "ok" | "failed";
+  count: number;
+  sourceName: string;
+  /** Served from a fresh in-memory cache — healthy. */
+  cached?: boolean;
+  /** Served from cache because the live refresh failed — degraded. */
+  fallback?: boolean;
+  httpStatus?: number;
+  error?: string;
+  durationMs?: number;
+}
+
 export interface FeedResult {
   articles: Article[];
-  providers: { id: string; status: "ok" | "failed"; count: number; sourceName: string }[];
+  providers: ProviderReport[];
   fetchedAt: string;
   stale: boolean;
 }
+
