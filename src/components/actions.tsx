@@ -2,7 +2,7 @@ import { Bookmark, BookmarkCheck, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
-import { useBookmarks } from "@/lib/store";
+import { useSavedArticles } from "@/lib/saved";
 import type { Article } from "@/lib/news/types";
 
 export function BookmarkButton({
@@ -14,7 +14,7 @@ export function BookmarkButton({
   className?: string;
   variant?: "ghost" | "solid";
 }) {
-  const { isSaved, toggle } = useBookmarks();
+  const { user, isSaved, save, remove } = useSavedArticles();
   const saved = isSaved(article.id);
 
   return (
@@ -25,8 +25,18 @@ export function BookmarkButton({
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        toggle(article);
-        toast.success(saved ? "Removed from Saved" : "Saved for later");
+        if (!user) {
+          toast("Sign in to save stories", {
+            description: "Your reading list syncs across every device.",
+            action: { label: "Sign in", onClick: () => (window.location.href = "/auth") },
+          });
+          return;
+        }
+        const op = saved ? remove.mutateAsync(article.id) : save.mutateAsync(article);
+        op.then(
+          () => toast.success(saved ? "Removed from Saved" : "Saved to your reading list"),
+          () => toast.error("Couldn't update your reading list. Please try again."),
+        );
       }}
       className={cn(
         "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors",
